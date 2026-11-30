@@ -19,17 +19,17 @@ export const projects: Project[] = [
   {
   slug: "enhancing-intelligent-cleaning-robots",
   index: "01",
-  title: "Enhancing Intelligent Cleaning Robots",
+  title: "Enhancing Intelligent Cleaning Robots (DV8)",
   category: "University Capstone",
   period: "Aug 2024 – May 2025",
   summary:
-    "Designing customised software and hardware for autonomous robots at Changi Airport to execute spot cleaning alongside concurrent coverage cleaning.",
+    "Designing customised software and hardware for autonomous robots with Changi Airport Group to execute first in SG spot cleaning alongside concurrent coverage cleaning.",
   description: [
     "A university capstone project which aims to design a robot capable of performing spot cleaning in Changi Airport while performing concurrent coverage cleaning using customised software and hardware.",
   ],
   tags: ["CAPSTONE", "ROBOTICS", "UI/UX"],
   links: [
-    { label: "VIEW WEBSITE", url: "https://capstoneshowcase.sutd.edu.sg/2025/project/cag_enhncg-intel-cleang-robots/" }, // TODO: replace with your capstone website link
+    { label: "VIEW WEBSITE", url: "https://capstoneshowcase.sutd.edu.sg/2025/project/cag_enhncg-intel-cleang-robots/" },
     { label: "VIEW REPOSITORY", url: "https://github.com/hunhonn/Kepstone_Experimental_Robot" },
   ],
   },
