@@ -1,0 +1,79 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "jun onn portfolio",
+  description = "Portfolio of Jun Onn Tan — Management Associate at Great Eastern, SUTD '25. Data analytics, product strategy, and applied AI.",
+} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Preconnect Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+
+    <!-- Global Styles -->
+    <style is:global>
+      @import "../styles/global.css";
+    </style>
+  </head>
+
+  <body class="bg-obsidian font-body">
+    <slot />
+
+    <!-- IntersectionObserver for scroll reveals -->
+    <script>
+      function initObserver() {
+        // When returning to a hash (e.g. #projects from a project page), jump instantly without sliding from the header
+        if (window.location.hash) {
+          const target = document.querySelector(window.location.hash);
+          if (target) {
+            document.documentElement.style.scrollBehavior = "auto";
+            target.scrollIntoView({ behavior: "auto" });
+            document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+              if (el.getBoundingClientRect().top <= window.innerHeight) {
+                el.style.transition = "none";
+                el.classList.add("visible");
+              }
+            });
+            requestAnimationFrame(() => {
+              document.documentElement.style.scrollBehavior = "";
+            });
+          }
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+        );
+        document.querySelectorAll(".reveal:not(.visible)").forEach((el) => observer.observe(el));
+      }
+      initObserver();
+      document.addEventListener("astro:page-load", initObserver);
+    </script>
+  </body>
+</html>

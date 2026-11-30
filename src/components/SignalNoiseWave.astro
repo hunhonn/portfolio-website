@@ -1,0 +1,81 @@
+---
+interface Props {
+  class?: string;
+  height?: string;
+  divider?: boolean;
+}
+const { class: className = "", height = "100%", divider = false } = Astro.props;
+---
+
+<canvas
+  class:list={["signal-wave", className]}
+  style={`width:100%;height:${height};display:block;`}
+  data-divider={divider ? "true" : undefined}
+></canvas>
+
+<script>
+  function initWaves() {
+    document.querySelectorAll<HTMLCanvasElement>("canvas.signal-wave").forEach((canvas) => {
+      if ((canvas as any).__swInit) return;
+      (canvas as any).__swInit = true;
+
+      const ctx = canvas.getContext("2d")!;
+      const isDivider = canvas.dataset.divider === "true";
+      let w = 0, h = 0, mx = 0.5, my = 0.5, scrollY = 0;
+      const px = isDivider ? 2 : 3;
+      const bayer4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+      function resize() {
+        const r = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        w = rect.width; h = rect.height;
+        canvas.width = w * r; canvas.height = h * r;
+        ctx.setTransform(r, 0, 0, r, 0, 0);
+      }
+
+      function draw(t: number) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff";
+        const cols = Math.ceil(w / px);
+        const rows = Math.ceil(h / px);
+        const cy = h / 2;
+        const amp = (isDivider ? h * 0.3 : h * 0.18) + my * (isDivider ? 5 : 15);
+        const freq = isDivider ? 0.015 : 0.008;
+        const speed = 0.0004 + mx * 0.0002;
+        const scrollOff = scrollY * 0.001;
+
+        for (let col = 0; col < cols; col++) {
+          const x = col * px;
+          const wave = Math.sin(x * freq + t * speed + scrollOff) *
+                       Math.cos(x * freq * 0.5 + t * speed * 0.7) * amp;
+          const ridgeY = cy + wave;
+
+          for (let row = 0; row < rows; row++) {
+            const y = row * px;
+            const dist = Math.abs(y - ridgeY) / (isDivider ? h * 0.4 : h * 0.35);
+            const intensity = Math.max(0, 1 - dist * dist);
+            const threshold = bayer4[((col & 3) + (row & 3) * 4)] / 16;
+
+            if (intensity > threshold * 0.9 + 0.05) {
+              ctx.fillRect(x, y, px - 0.5, px - 0.5);
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX / window.innerWidth;
+        my = e.clientY / window.innerHeight;
+      });
+      window.addEventListener("scroll", () => { scrollY = window.scrollY; });
+      requestAnimationFrame(draw);
+    });
+  }
+
+  // Run on initial load and on Astro page transitions
+  initWaves();
+  document.addEventListener("astro:page-load", initWaves);
+</script>

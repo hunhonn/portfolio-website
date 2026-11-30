@@ -1,0 +1,583 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SignalNoiseWave from "../components/SignalNoiseWave.astro";
+import { projects } from "../data/projects";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const navLinks = [
+  { label: "ABOUT", href: "#about" },
+  { label: "EXPERIENCE", href: "#experience" },
+  { label: "PROJECTS", href: "#projects" },
+  { label: "TESTIMONIALS", href: "#testimonials" },
+  { label: "CONTACT", href: "#contact" },
+];
+
+const testimonials = [
+  {
+    quote: [
+      "Jun Onn consistently demonstrated critical thinking skills, approaching every task with insightful questions that helped identify and resolve key challenges. His proactive approach and ability to address complex problems with clarity and precision set him apart.",
+    ],
+    name: "S.G",
+    role: "VP, DIGITAL MARKETING",
+    company: "GREAT EASTERN LIFE ASSURANCE",
+    featured: false,
+  },
+  {
+    quote: [
+      "The da&Bao initiative, created by C.L., A.C., and Jun Onn has been a game-changer in promoting sustainability within the SUTD community since its inception in 2021. Over the past four years, the team behind this project has demonstrated exceptional dedication, innovation, and a remarkable ability to collaborate with diverse stakeholders, including school management, canteen vendors, cleaning staff, and external patrons. Their commitment to continuous improvement and user-centric design has been key to the initiative's success.",
+    ],
+    name: "C.C.",
+    role: "CHIEF SUSTAINABILITY OFFICER",
+    company: "SINGAPORE UNIVERSITY OF TECHNOLOGY AND DESIGN",
+    featured: true,
+  },
+];
+---
+
+<Layout>
+  <!-- ════════════════════════════════════════════
+       A. FLOATING HEADER
+       ════════════════════════════════════════════ -->
+  <header
+    class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 backdrop-blur-md bg-obsidian/70"
+  >
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
+      <!-- Logo -->
+      <a href="#hero" class="font-mono text-sm font-bold tracking-widest text-white">
+        JUN ONN
+      </a>
+
+      <!-- Nav links (hidden on mobile, toggled) -->
+      <div class="hidden md:flex items-center gap-8">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-mono text-xs tracking-widest text-neutral-400 transition-colors hover:text-white"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Copy Email + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button
+          id="copy-email-header"
+          class="rounded-full border border-white/10 px-4 py-1.5 font-mono text-xs tracking-wider text-neutral-400 transition-all hover:border-white/40 hover:text-white"
+          data-email="junonn2002@gmail.com"
+        >
+          COPY EMAIL
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden text-neutral-400 hover:text-white transition-colors"
+          aria-label="Open menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile nav -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden border-t border-white/10 px-6 pb-4"
+    >
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="mobile-link block py-2 font-mono text-xs tracking-widest text-neutral-400 transition-colors hover:text-white"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════
+       B. HERO SECTION
+       ════════════════════════════════════════════ -->
+  <section id="hero" class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
+    <!-- Signal Wave background -->
+    <div class="absolute inset-0 opacity-30">
+      <SignalNoiseWave height="100%" />
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6">
+      <h1 class="font-display text-6xl sm:text-8xl md:text-9xl text-white leading-none tracking-tight reveal">
+        JUN ONN
+      </h1>
+      <p class="mt-4 font-mono text-xs sm:text-sm tracking-[0.3em] text-white uppercase reveal">
+        Data, Strategy & AI Products
+      </p>
+      <p class="mt-6 max-w-md mx-auto text-sm text-white reveal">
+        Building scalable digital products at the intersection of analytics, strategy, and applied AI.
+      </p>
+
+      <!-- Quick links -->
+      <div class="mt-8 flex items-center justify-center gap-6 reveal">
+        <a
+          href={`${base}/Tan%20Jun%20Onn%20Resume%202026.pdf`}
+          target="_blank"
+          class="font-mono text-xs tracking-widest text-neutral-400 border-b border-white/10 pb-0.5 transition-colors hover:text-white hover:border-white/40"
+        >
+          RESUME PDF
+        </a>
+        <a
+          href="https://www.linkedin.com/in/jun-onn-tan-01b823174/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs tracking-widest text-neutral-400 border-b border-white/10 pb-0.5 transition-colors hover:text-white hover:border-white/40"
+        >
+          LINKEDIN
+        </a>
+        <a
+          href="https://github.com/hunhonn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs tracking-widest text-neutral-400 border-b border-white/10 pb-0.5 transition-colors hover:text-white hover:border-white/40"
+        >
+          GITHUB
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="pointer-events-none absolute bottom-10 inset-x-0 flex justify-center">
+      <div class="text-center animate-scroll-cue">
+        <p class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">(scroll to explore)</p>
+        <svg class="mx-auto mt-2 w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave divider -->
+  <div class="relative h-16 md:h-24 opacity-20">
+    <SignalNoiseWave height="100%" divider />
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       C. ABOUT ME
+       ════════════════════════════════════════════ -->
+  <section id="about" class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <div class="mb-6 reveal">
+      <span class="font-mono text-xs tracking-widest text-neutral-500 uppercase">[ABOUT]</span>
+    </div>
+
+    <div class="grid gap-12 md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr]">
+      <!-- Left: Headshot & Metadata -->
+      <div class="space-y-8 reveal">
+        <!-- Headshot slot: drop public/images/headshot.jpg to display -->
+        <div class="relative aspect-[4/5] w-full max-w-[240px] overflow-hidden rounded-lg border border-white/10 bg-surface">
+          <img
+            src={`${base}/images/headshot.jpg`}
+            alt="Jun Onn Tan"
+            class="h-full w-full object-cover grayscale contrast-110"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center">
+            <span class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase">[HEADSHOT]</span>
+            <span class="mt-2 font-mono text-[10px] text-neutral-600">public/images/headshot.jpg</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs tracking-widest text-neutral-500 mb-1">EDUCATION</p>
+          <p class="text-white font-medium text-sm">SUTD '25</p>
+          <p class="text-xs text-neutral-400 leading-relaxed mt-1">
+            B.Eng. Engineering Systems & Design<br />
+            Honours with Highest Distinction<br />
+            <span class="text-white">GPA 4.52 / 5.0</span>
+          </p>
+        </div>
+        <div>
+          <p class="font-mono text-xs tracking-widest text-neutral-500 mb-1">CURRENTLY AT</p>
+          <p class="text-white font-medium text-sm">Great Eastern Life Assurance</p>
+          <p class="text-xs text-neutral-400">Singapore</p>
+        </div>
+      </div>
+
+      <!-- Right: Bio copy -->
+      <div class="space-y-6 reveal">
+        <p class="text-sm md:text-base leading-relaxed">
+          I operate at the intersection of <span class="text-white font-medium">business analytics, product strategy, and applied AI</span>.
+          Currently a Management Associate at Great Eastern, I turn ambiguous operational challenges into
+          <span class="text-white font-medium">scalable digital products and executive-level insights</span>—from
+          shipping GenAI platforms on AWS Bedrock to advising senior leadership and 400+ agency leaders.
+        </p>
+        <p class="text-sm md:text-base leading-relaxed">
+          Trained in Engineering Systems & Design at SUTD (Honours with Highest Distinction), I combine
+          <span class="text-white font-medium">rigorous quantitative modeling</span> with hands-on software engineering
+          to build tools that are both technically sound and immediately useful.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave divider -->
+  <div class="relative h-16 md:h-24 opacity-20">
+    <SignalNoiseWave height="100%" divider />
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       D. WORK EXPERIENCE
+       ════════════════════════════════════════════ -->
+  <section id="experience" class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <div class="mb-12 reveal">
+      <span class="font-mono text-xs tracking-widest text-neutral-500 uppercase">[EXPERIENCE]</span>
+    </div>
+
+    <!-- Job 01 -->
+    <div class="border-t border-white/10 reveal">
+      <div class="py-8 md:py-10">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+          <div class="flex items-start gap-4">
+            <span class="font-mono text-xs text-neutral-500 mt-1 w-6 shrink-0">01</span>
+            <div>
+              <h3 class="text-white font-medium text-base md:text-lg">Management Associate</h3>
+              <p class="text-sm text-neutral-400">Great Eastern Life Assurance</p>
+            </div>
+          </div>
+          <span class="font-mono text-xs tracking-widest text-neutral-500 md:mt-1">JUL 2025 — PRESENT · SINGAPORE</span>
+        </div>
+
+        <!-- Role 1a -->
+        <div class="ml-10 mb-8">
+          <p class="font-mono text-xs tracking-widest text-neutral-500 mb-3">
+            OCBC CFS SEGMENTS MANAGEMENT
+          </p>
+          <ul class="space-y-3 text-sm leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Currently in strategic cross-entity rotation with <span class="text-white font-medium">OCBC</span>.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 1b -->
+        <div class="ml-10 mb-8">
+          <p class="font-mono text-xs tracking-widest text-neutral-500 mb-3">
+            GROUP INTERNAL AUDIT (GROUP DATA AUDIT)
+          </p>
+          <ul class="space-y-3 text-sm leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Delivered 4 consecutive audit workstreams for a
+                <span class="text-white font-medium">Group Data Audit</span> engagement, designing risk and control test
+                plans (RCM) for big data infrastructure and testing
+                <span class="text-white font-medium">15+ key controls</span>.
+              </span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Assessed control design and operating effectiveness across
+                <span class="text-white font-medium">emerging AI governance, third-party risk (TPRM), business continuity (BCM)</span>,
+                and management reporting to strengthen enterprise risk assurance.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 1c -->
+        <div class="ml-10 mb-8">
+          <p class="font-mono text-xs tracking-widest text-neutral-500 mb-3">
+            AGENCY BUSINESS DEVELOPMENT (STRATEGY & ANALYTICS)
+          </p>
+          <ul class="space-y-3 text-sm leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Delivered strategic performance analytics and executive briefings for the
+                <span class="text-white font-medium">Group CEO, Group Management Committee, and 400 agency leaders</span>.
+              </span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Defined business requirements for automated performance dashboards and executed 4 large-scale agency
+                business development initiatives.
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Role 1d -->
+        <div class="ml-10">
+          <p class="font-mono text-xs tracking-widest text-neutral-500 mb-3">
+            CUSTOMER EXPERIENCE & INSIGHTS (PRODUCT RESEARCH & GENAI)
+          </p>
+          <ul class="space-y-3 text-sm leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Owned end-to-end product strategy, roadmap, and Agile delivery of the
+                <span class="text-white font-medium">Synthetic Customer Platform</span>—a GenAI solution built on
+                <span class="text-white font-medium">AWS AgentCore & Claude Sonnet</span> supporting 30 internal corporate users.
+              </span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Led a cross-functional engineering team of 3 developers and 2 interns; conducted 20+ customer
+                interviews and 4+ research studies to validate product direction.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job 02 -->
+    <div class="border-t border-white/10 reveal">
+      <div class="py-8 md:py-10">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+          <div class="flex items-start gap-4">
+            <span class="font-mono text-xs text-neutral-500 mt-1 w-6 shrink-0">02</span>
+            <div>
+              <h3 class="text-white font-medium text-base md:text-lg">Digital Analytics Intern</h3>
+              <p class="text-sm text-neutral-400">Great Eastern Life Assurance</p>
+            </div>
+          </div>
+          <span class="font-mono text-xs tracking-widest text-neutral-500 md:mt-1">AUG 2023 — DEC 2023 · SINGAPORE</span>
+        </div>
+
+        <div class="ml-10">
+          <ul class="space-y-3 text-sm leading-relaxed">
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Engineered custom JavaScript tracking tags (Google Tag Assistant & Qualtrics) across
+                <span class="text-white font-medium">5 corporate web platforms</span>, including OCBC bancassurance and internal agent portals.
+              </span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Built <span class="text-white font-medium">Google Looker</span> dashboards monitoring international sales funnels and
+                ad drop-off rates for marketing campaigns valued up to <span class="text-white font-medium">$2 billion</span>.
+              </span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-neutral-500 mt-0.5 shrink-0">—</span>
+              <span>
+                Built ETL pipelines to feed behavioral data into machine learning models for customer personalization and retargeting.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10"></div>
+  </section>
+
+  <!-- Wave divider -->
+  <div class="relative h-16 md:h-24 opacity-20">
+    <SignalNoiseWave height="100%" divider />
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       E. PROJECTS
+       ════════════════════════════════════════════ -->
+  <section id="projects" class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <div class="mb-12 reveal">
+      <span class="font-mono text-xs tracking-widest text-neutral-500 uppercase">[PROJECTS]</span>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+      {projects.map((project) => (
+        <a
+          href={`${base}/projects/${project.slug}`}
+          class:list={[
+            "group relative flex flex-col justify-between rounded-lg border border-white/10 bg-surface p-6",
+            "transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:shadow-[0_0_30px_rgba(255,255,255,0.03)]",
+            "reveal",
+          ]}
+        >
+          <!-- Index -->
+          <div>
+            <span class="font-mono text-xs text-neutral-500">{project.index}</span>
+            <h3 class="mt-3 text-white font-medium text-base md:text-lg leading-snug group-hover:text-white transition-colors">
+              {project.title}
+            </h3>
+            <p class="mt-3 text-xs md:text-sm leading-relaxed text-neutral-400">
+              {project.summary}
+            </p>
+          </div>
+
+          <!-- Tags + Arrow -->
+          <div class="mt-6 flex items-end justify-between">
+            <div class="flex flex-wrap gap-2">
+              {project.tags.map((tag: string) => (
+                <span class="font-mono text-[10px] tracking-widest text-neutral-500 border border-white/10 rounded px-2 py-0.5">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <span class="text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 text-lg">
+              ↗
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Wave divider -->
+  <div class="relative h-16 md:h-24 opacity-20">
+    <SignalNoiseWave height="100%" divider />
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       F. TESTIMONIALS
+       ════════════════════════════════════════════ -->
+  <section id="testimonials" class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <div class="mb-12 reveal">
+      <span class="font-mono text-xs tracking-widest text-neutral-500 uppercase">[TESTIMONIALS]</span>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 reveal-stagger">
+      {testimonials.map((t) => (
+        <div class="rounded-lg border border-white/10 bg-surface p-6 md:p-8 flex flex-col justify-between reveal">
+          <div class="space-y-4 text-sm leading-relaxed italic text-neutral-300">
+            {t.quote.map((paragraph, idx) => (
+              <p>
+                {idx === 0 ? `"${paragraph}` : paragraph}
+                {idx === t.quote.length - 1 ? `"` : ""}
+              </p>
+            ))}
+          </div>
+          <p class="mt-6 font-mono text-xs tracking-widest text-neutral-500">
+            — {t.name}, {t.role} [{t.company}]
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Wave divider -->
+  <div class="relative h-16 md:h-24 opacity-20">
+    <SignalNoiseWave height="100%" divider />
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       G. CONTACT FOOTER
+       ════════════════════════════════════════════ -->
+  <section id="contact" class="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <div class="text-center reveal">
+      <h2 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight">
+        LET'S GET TO<br />KNOW EACH OTHER
+      </h2>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          id="copy-email-footer"
+          class="rounded-full border border-white/10 px-6 py-2.5 font-mono text-xs tracking-widest text-neutral-400 transition-all hover:border-white/40 hover:text-white"
+          data-email="junonn2002@gmail.com"
+        >
+          COPY EMAIL
+        </button>
+        <a
+          href={`${base}/Tan%20Jun%20Onn%20Resume%202026.pdf`}
+          target="_blank"
+          class="rounded-full border border-white/10 px-6 py-2.5 font-mono text-xs tracking-widest text-neutral-400 transition-all hover:border-white/40 hover:text-white"
+        >
+          RESUME PDF ↗
+        </a>
+      </div>
+
+      <div class="mt-8 flex items-center justify-center gap-8">
+        <a
+          href="https://www.linkedin.com/in/jun-onn-tan-01b823174/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs tracking-widest text-neutral-500 transition-colors hover:text-white"
+        >
+          LINKEDIN
+        </a>
+        <a
+          href="https://github.com/hunhonn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs tracking-widest text-neutral-500 transition-colors hover:text-white"
+        >
+          GITHUB
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer bar -->
+  <footer class="border-t border-white/10 py-6 text-center">
+    <p class="font-mono text-[10px] tracking-widest text-neutral-600">
+      © 2026 JUN ONN TAN — BUILT WITH ASTRO
+    </p>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════ -->
+  <script>
+    // Copy email functionality
+    function initCopyEmail() {
+      document.querySelectorAll<HTMLButtonElement>("[data-email]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const email = btn.dataset.email!;
+          try {
+            await navigator.clipboard.writeText(email);
+          } catch {
+            // Fallback
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          const original = btn.textContent;
+          btn.textContent = "COPIED ✓";
+          btn.classList.add("!text-white", "!border-white/40");
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove("!text-white", "!border-white/40");
+          }, 2000);
+        });
+      });
+    }
+
+    // Mobile menu toggle
+    function initMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      if (!btn || !menu) return;
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+
+      // Close on link click
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => menu.classList.add("hidden"));
+      });
+    }
+
+    initCopyEmail();
+    initMobileMenu();
+    document.addEventListener("astro:page-load", () => {
+      initCopyEmail();
+      initMobileMenu();
+    });
+  </script>
+</Layout>
